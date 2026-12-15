@@ -19,14 +19,16 @@ A RESTful Student Management application developed using Java and Spring Boot. I
 
 ## Architecture
 
-flowchart TD
-    A[Postman] -->|POST / GET Requests| B[StudentController]
-    B --> C[StudentService]
-    C --> D[StudentRepo]
-    D --> E[(MySQL Database)]
+## Architecture
 
-    style A fill:#dbeafe,stroke:#2563eb,color:#111
-    style E fill:#dcfce7,stroke:#16a34a,color:#111
+```mermaid
+flowchart TD
+    A[Postman] --> B[Student Controller]
+    B --> C[Student Service]
+    C --> D[Student Repository]
+    D --> E[(MySQL Database)]
+```
+
 
 
 ## Features
