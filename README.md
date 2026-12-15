@@ -1,6 +1,6 @@
 # Student Management System
 
-A RESTful Student Management System developed using Java and Spring Boot. This project performs student record management through REST APIs, tested using Postman.
+A RESTful Student Management application developed using Java and Spring Boot. It allows users to create and retrieve student records through REST APIs.
 
 ## Technologies Used
 - Java
@@ -11,27 +11,33 @@ A RESTful Student Management System developed using Java and Spring Boot. This p
 - Maven
 - Postman
 
-## Project Architecture
-- **Entity:** Represents student data.
-- **Controller:** Handles HTTP requests.
-- **Service:** Implements business logic.
-- **Repository:** Handles database operations.
+## Project Structure
+- **Entity:** Student – defines student attributes.
+- **Controller:** StudentController – handles HTTP requests.
+- **Service:** StudentService – handles business logic.
+- **Repository:** StudentRepo – handles database operations.
 
 ## Features
-- Add student records
-- View student records
-- Update student details
-- Delete student records
+- Create student records using POST API.
+- Retrieve student details using GET API and roll number.
+- Store student information in MySQL database.
 
-## Database Configuration
-Configure your MySQL database credentials in `application.properties` using the provided `application.properties.example` as a reference.
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/create` | Create a student |
+| GET | `/get/{roll}` | Retrieve student by roll number |
+
+## Database
+MySQL is used to store student records.
 
 ## API Testing
-REST API endpoints are tested using Postman.
+Postman is used to test the REST API endpoints.
 
 ## How to Run
 1. Clone this repository.
-2. Configure your MySQL database.
-3. Update your local `application.properties`.
-4. Run the Spring Boot application.
+2. Configure MySQL database credentials in your local `application.properties`.
+3. Run the Spring Boot application using Maven.
+4. Test the APIs using Postman.
 
