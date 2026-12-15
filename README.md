@@ -17,26 +17,23 @@ A RESTful Student Management application developed using Java and Spring Boot. I
 - **Service:** StudentService – handles business logic.
 - **Repository:** StudentRepo – handles database operations.
 
-## Architecture
-
-## Architecture
-
 
 ## Architecture
 
 ```mermaid
 flowchart TD
-    A["Postman<br/>Sends POST and GET API requests"]
-    B["Student Controller<br/>Handles incoming HTTP requests"]
-    C["Student Service<br/>Processes business logic"]
-    D["Student Repository<br/>Performs database operations"]
-    E[("MySQL Database<br/>Stores student records")]
+    A["<b>Postman</b><br/><small>Sends POST and GET API requests</small>"]
+    B["<b>Student Controller</b><br/><small>Handles incoming HTTP requests</small>"]
+    C["<b>Student Service</b><br/><small>Processes business logic</small>"]
+    D["<b>Student Repository</b><br/><small>Performs database operations</small>"]
+    E[("<b>MySQL Database</b><br/><small>Stores student records</small>")]
 
     A --> B
     B --> C
     C --> D
     D --> E
 ```
+
 
 
 
