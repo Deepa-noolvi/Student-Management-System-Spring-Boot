@@ -23,34 +23,8 @@ public class StudentService {
         List<Student> stdList = stdRepo.findAll();
         return stdList;
     }
-    public void updateStd(int oldRoll, Student st) {
-
-    Student existing = stdRepo.findById(oldRoll).orElse(null);
-
-    if (existing != null) {
-
-        if (oldRoll != st.getRoll()) {
-
-            if (stdRepo.existsById(st.getRoll())) {
-                System.out.println("New roll number already exists");
-                return;
-            }
-
-            stdRepo.delete(existing);
+    public void updateStd(Student st) {
             stdRepo.save(st);
-
-        } else {
-
-            existing.setName(st.getName());
-            existing.setAge(st.getAge());
-            existing.setEmail(st.getEmail());
-
-            stdRepo.save(existing);
-        }
-
-    } else {
-        System.out.println("Student not found");
-    }
 }
     
     public void  deleteStudent(int roll){

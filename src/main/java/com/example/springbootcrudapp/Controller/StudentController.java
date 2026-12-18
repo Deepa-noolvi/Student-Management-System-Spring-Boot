@@ -36,7 +36,8 @@ public class StudentController {
     }
     @PutMapping("/update/{roll}")
     public String update(@PathVariable int roll, @RequestBody Student st) {
-    stdService.updateStd(roll, st);
+    st.setRoll(roll);
+    stdService.updateStd(st);
     return "Student is updated";
 }
 
