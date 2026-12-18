@@ -1,8 +1,9 @@
 # Student Management System
 
-A RESTful Student Management application developed using Java and Spring Boot. It allows users to create and retrieve student records through REST APIs.
+A RESTful Student Management System developed using Java and Spring Boot. This application allows users to create, retrieve, update, delete, and search student records using REST APIs.
 
 ## Technologies Used
+
 - Java
 - Spring Boot
 - Spring Data JPA
@@ -11,22 +12,24 @@ A RESTful Student Management application developed using Java and Spring Boot. I
 - Maven
 - Postman
 
-## Project Structure
-- **Entity:** Student – defines student attributes.
-- **Controller:** StudentController – handles HTTP requests.
-- **Service:** StudentService – handles business logic.
-- **Repository:** StudentRepo – handles database operations.
+## Features
 
+- Create new student records.
+- Retrieve student details using roll number.
+- Retrieve all student records.
+- Update existing student information.
+- Delete student records using roll number.
+- Search student details using email address.
 
-## Architecture
+## Project Architecture
 
 ```mermaid
 flowchart TD
-    A["<b>Postman</b><br/><small>Sends POST and GET API requests</small>"]
-    B["<b>Student Controller</b><br/><small>Handles incoming HTTP requests</small>"]
-    C["<b>Student Service</b><br/><small>Processes business logic</small>"]
-    D["<b>Student Repository</b><br/><small>Performs database operations</small>"]
-    E[("<b>MySQL Database</b><br/><small>Stores student records</small>")]
+    A["Postman<br/>API Requests"]
+    B["Student Controller<br/>Handles HTTP Requests"]
+    C["Student Service<br/>Business Logic"]
+    D["Student Repository<br/>Database Operations"]
+    E[("MySQL Database<br/>Student Records")]
 
     A --> B
     B --> C
@@ -34,31 +37,72 @@ flowchart TD
     D --> E
 ```
 
+## Project Structure
 
-
-
-
-## Features
-- Create student records using POST API.
-- Retrieve student details using GET API and roll number.
-- Store student information in MySQL database.
+```text
+src/main/java/com/example/springbootcrudapp/
+│
+├── Controller/
+│   └── StudentController.java
+│
+├── Entity/
+│   └── Student.java
+│
+├── Service/
+│   └── StudentService.java
+│
+└── Repository/
+    └── StudentRepo.java
+```
 
 ## API Endpoints
 
-| Method | Endpoint | Description |
+| HTTP Method | Endpoint | Description |
 |---|---|---|
-| POST | `/create` | Create a student |
+| POST | `/create` | Create a new student |
 | GET | `/get/{roll}` | Retrieve student by roll number |
+| GET | `/getall` | Retrieve all students |
+| PUT | `/update/{roll}` | Update student details |
+| DELETE | `/delete/{roll}` | Delete student by roll number |
+| GET | `/getmail/{email}` | Retrieve student by email |
 
-## Database
+## Database Configuration
+
 MySQL is used to store student records.
 
-## API Testing
-Postman is used to test the REST API endpoints.
+Configure your database credentials in your local `application.properties` file.
+
+Example:
+
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/your_database
+spring.datasource.username=your_username
+spring.datasource.password=your_password
+
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+```
+
+**Note:** Do not upload your actual `application.properties` file or database credentials to GitHub.
 
 ## How to Run
+
 1. Clone this repository.
-2. Configure MySQL database credentials in your local `application.properties`.
-3. Run the Spring Boot application using Maven.
-4. Test the APIs using Postman.
+2. Open the project in VS Code or your preferred IDE.
+3. Configure MySQL database credentials in `application.properties`.
+4. Run the application using Maven:
+
+```bash
+.\mvnw.cmd spring-boot:run
+```
+
+5. Test the REST API endpoints using Postman.
+
+## API Testing
+
+Postman is used to test all REST API operations.
+
+## Author
+
+**Deepa Noolvi**
 
